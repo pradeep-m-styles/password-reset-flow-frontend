@@ -34,7 +34,6 @@ export default function ResetPassword() {
       toast.success("Password updated successfully 🔐");
 
       setTimeout(() => navigate("/"), 2000);
-
     } catch (err) {
       toast.error("Invalid or expired link ❌");
     }
@@ -42,40 +41,56 @@ export default function ResetPassword() {
   };
 
   return (
-    <Container className="d-flex justify-content-center align-items-center center-box">
-      <Row>
-        <Col>
-          <Card className="p-4 card-custom" style={{ width: "400px" }}>
-            <Card.Body>
-              <h3 className="text-center mb-3">Reset Password</h3>
+    <Container fluid className="reset-container">
+      <Row className="justify-content-center align-items-center vh-100">
+        <Col md={5} lg={4}>
+          <Card className="reset-card shadow-lg border-0">
+            <Card.Body className="p-4">
+
+              <h3 className="text-center mb-4 fw-bold">
+                🔐 Reset Password
+              </h3>
 
               <Form onSubmit={handleSubmit}>
-                <Form.Group className="mb-2">
-                  <Form.Label>New Password</Form.Label>
+
+                <Form.Group className="mb-3">
+                  <Form.Label className="fw-semibold">
+                    New Password
+                  </Form.Label>
+
                   <Form.Control
                     type="password"
                     required
+                    placeholder="Enter new password"
+                    className="input-style"
                     onChange={(e) => setPassword(e.target.value)}
                   />
                 </Form.Group>
 
                 <Form.Group>
-                  <Form.Label>Confirm Password</Form.Label>
+                  <Form.Label className="fw-semibold">
+                    Confirm Password
+                  </Form.Label>
+
                   <Form.Control
                     type="password"
                     required
+                    placeholder="Confirm password"
+                    className="input-style"
                     onChange={(e) => setConfirm(e.target.value)}
                   />
                 </Form.Group>
 
                 <Button
                   type="submit"
-                  className="w-100 mt-3 btn-custom"
+                  className="w-100 mt-4 btn-gradient"
                   disabled={loading}
                 >
                   {loading ? "Updating..." : "Reset Password"}
                 </Button>
+
               </Form>
+
             </Card.Body>
           </Card>
         </Col>
